@@ -1,6 +1,6 @@
-## 打印日志
-
 参考了 `AnkoLogger` 并进行了优化和改进。
+
+## 打印日志
 
 相对于 [android.util.Log](https://developer.android.com/reference/android/util/Log.html) 会更加易用，不需要传 tag，默认 tag 是当前的类名。例如：
 
