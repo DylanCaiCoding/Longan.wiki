@@ -1,0 +1,60 @@
+## Gradle
+
+添加依赖到 `build.gradle`：
+
+```groovy
+dependencies {
+    implementation 'com.github.DylanCaiCoding.Longan:longan-design:0.3.0'
+}
+```
+
+## APIs
+
+下面用法中含有方括号 `[]` 的参数是可选的。
+
+### [Dialogs.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Dialogs.kt)
+
+| 用法                                                         | 作用               |
+| ------------------------------------------------------------ | ------------------ |
+| `Context/Fragment.alert(message, [title]) {...}`             | 显示消息弹框       |
+| `Context/Fragment.selector(items, [title]) {...}`            | 显示选项弹框       |
+| `Context/Fragment.singleChoiceSelector(items, checkIndex, [title]) {...}` | 显示单选弹框       |
+| `Context/Fragment.singleChoiceSelector(items, checkItems, [title]) {...}` | 显示多选弹框       |
+| `initAlertBuilderFactory(factory)`                           | 初始化默认弹框样式 |
+
+### [RecyclerView.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/RecyclerView.kt)
+
+| 用法                                                         | 作用                                |
+| ------------------------------------------------------------ | ----------------------------------- |
+| `RecyclerView.smoothScrollToStartPosition(position)`         | RecylerView 顺滑地滚动到起始位置    |
+| `RecyclerView.smoothScrollToEndPosition(position)`           | RecylerView 顺滑地滚动到末端位置    |
+| `RecyclerView.Adapter<*>.observeDataEmpty(owner, emptyView)` | 观察 RecylerView 数据为空时显示控件 |
+
+### [Snackbar.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Snackbar.kt)
+
+| 用法                                                         | 作用                |
+| ------------------------------------------------------------ | ------------------- |
+| `Activity/Fragment/View.snackbar(message, [actionText], [action])` | 显示 Snackbar       |
+| `Activity/Fragment/View.longSnackbar(message, [actionText], [action])` | 长时间显示 Snackbar |
+| `Activity/Fragment/View.indefiniteSnackbar(message, [actionText], [action])` | 永久显示 Snackbar   |
+
+### [TabLayout.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/TabLayout.kt)
+
+| 用法                                                         | 作用             |
+| ------------------------------------------------------------ | ---------------- |
+| `TabLayout.setupWithViewPager(viewPager, [autoRefresh]) {...}` | 设置 ViewPager   |
+| `TabLayout.setupWithViewPager2(viewPager, [autoRefresh], [enableScroll]) {...}` | 设置 ViewPager2  |
+| `TabLayout.Tab.setCustomView(layoutId) {...}`                | 设置自定义布局   |
+| `TabLayout.addTab(text) {...}`                               | 添加标签         |
+| `TabLayout.doOnTabSelected {...}`                            | 监听标签被选中   |
+| `TabLayout.doOnTabUnselected {...}`                          | 监听标签取消选中 |
+| `TabLayout.doOnTabReselected {...}`                          | 监听标签重新选中 |
+| `TabLayout.addOnTabSelectedListener(onTabSelected, onTabUnselected, onTabReselected) ` | 监听标签选中事件 |
+
+### [ViewPager2.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/ViewPager2.kt)
+
+| 用法                                                         | 作用                      |
+| ------------------------------------------------------------ | ------------------------- |
+| `FragmentActivity/Fragment.FragmentStateAdapter(fragmentList)` | 创建 FragmentStateAdapter |
+| `FragmentActivity/Fragment.FragmentStateAdapter(itemCount) {...}` | 创建 FragmentStateAdapter |
+| `ViewPager2.findFragment(fragmentManager, position)`         | 获取 Fragment             |
