@@ -17,7 +17,7 @@ dependencies {
 | 用法                                                         | 作用                                       |
 | ------------------------------------------------------------ | ------------------------------------------ |
 | `[Activity].startActivity<SomeOtherActivity>("id" to 5)`     | 启动 Activity                              |
-| `Activity.finishWithResult("id" to 5, "name" to name)`       | 带结果关闭 Activity                        |
+| `Activity.finishWithResult("id" to 5, "name" to name)`       | 关闭 Activity 并返回结果                    |
 | `activityList`                                               | 获取 Activity 栈链表                       |
 | `topActivity`                                                | 获取栈顶 Activity                          |
 | `isActivityExistsInStack<SomeOtherActivity>`                 | 判断 Activity 是否存在栈中                 |
@@ -68,7 +68,7 @@ dependencies {
 | 用法                                                         | 作用               |
 | ------------------------------------------------------------ | ------------------ |
 | `Canvas.drawCenterVerticalText(text, centerX, centerY, paint)` | 绘制垂直居中的文字 |
-| `Canvas.drawCenterText(text, centerX, centerY, paint)`       | 绘制居中的问题     |
+| `Canvas.drawCenterText(text, centerX, centerY, paint)`       | 绘制居中的文字     |
 
 
 ### [Collections.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Collections.kt)
@@ -278,10 +278,10 @@ dependencies {
 | 用法                          | 作用                  |
 | ----------------------------- | --------------------- |
 | `by [Context].stringRes(id)`  | 根据 id 获取字符串    |
-| `by [Context].colorOf(id)`    | 根据 id 获取颜色      |
-| `by [Context].drawableOf(id)` | 根据 id 获取 Drawable |
+| `by [Context].colorRes(id)`    | 根据 id 获取颜色      |
+| `by [Context].drawableRes(id)` | 根据 id 获取 Drawable |
 | `by [Context].dimenRes(id)`   | 根据 id 获取数字      |
-| `by [Context].fontOf(id)`     | 根据 id 获取字体      |
+| `by [Context].fontRes(id)`     | 根据 id 获取字体      |
 | `colorOf(colorString)`        | 根据字符串获取颜色    |
 
 
@@ -419,13 +419,4 @@ dependencies {
 | 用法                                                         | 作用                          |
 | ------------------------------------------------------------ | ----------------------------- |
 | `by ComponentActivity/Fragment/ViewModel.applicationViewModels()` | 获取应用级别的 ViewModel 实例 |
-
-
-### [ViewPager2.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/ViewPager2.kt)
-
-| 用法                                                         | 作用                      |
-| ------------------------------------------------------------ | ------------------------- |
-| `FragmentActivity/Fragment.FragmentStateAdapter(fragmentList)` | 创建 FragmentStateAdapter |
-| `FragmentActivity/Fragment.FragmentStateAdapter(itemCount) {...}` | 创建 FragmentStateAdapter |
-| `ViewPager2.findFragment(fragmentManager, position)`         | 获取 Fragment             |
 
