@@ -4,7 +4,7 @@
 
 ```groovy
 dependencies {
-    implementation 'com.github.DylanCaiCoding.Longan:longan-design:0.3.0'
+    implementation 'com.github.DylanCaiCoding.Longan:longan-design:0.3.2'
 }
 ```
 
@@ -16,11 +16,15 @@ dependencies {
 
 | 用法                                                         | 作用               |
 | ------------------------------------------------------------ | ------------------ |
-| `Context/Fragment.alert(message, [title]) {...}`             | 显示消息弹框       |
-| `Context/Fragment.selector(items, [title]) {...}`            | 显示选项弹框       |
-| `Context/Fragment.singleChoiceSelector(items, checkIndex, [title]) {...}` | 显示单选弹框       |
-| `Context/Fragment.singleChoiceSelector(items, checkItems, [title]) {...}` | 显示多选弹框       |
+| `Context/Fragment.alert([factory], message, [title]) {...}`  | 显示消息弹框       |
+| `Context/Fragment.selector([factory], items, [title]) {...}` | 显示选项弹框       |
+| `Context/Fragment.singleChoiceSelector([factory], items, checkIndex, [title]) {...}` | 显示单选弹框       |
+| `Context/Fragment.singleChoiceSelector([factory], items, checkItems, [title]) {...}` | 显示多选弹框       |
+| `Context/Fragment.alertDialog([factory]） {...}`             | 显示弹框           |
 | `initAlertBuilderFactory(factory)`                           | 初始化默认弹框样式 |
+| `Dialog/DialogInterface.doOnCancel {...}`                    | 监听取消事件       |
+| `Dialog/DialogInterface.doOnDismiss{...}`                    | 监听消失事件       |
+| `Dialog/DialogInterface.doOnShow{...}`                       | 监听显示事件       |
 
 ### [RecyclerView.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/RecyclerView.kt)
 
@@ -55,6 +59,6 @@ dependencies {
 
 | 用法                                                         | 作用                      |
 | ------------------------------------------------------------ | ------------------------- |
-| `FragmentActivity/Fragment.FragmentStateAdapter(fragmentList)` | 创建 FragmentStateAdapter |
+| `FragmentActivity/Fragment.FragmentStateAdapter(fragments)`  | 创建 FragmentStateAdapter |
 | `FragmentActivity/Fragment.FragmentStateAdapter(itemCount) {...}` | 创建 FragmentStateAdapter |
 | `ViewPager2.findFragment(fragmentManager, position)`         | 获取 Fragment             |
