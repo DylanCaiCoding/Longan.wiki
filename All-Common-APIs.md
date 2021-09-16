@@ -2,9 +2,9 @@
 
 添加依赖到 `build.gradle`：
 
-```groovy
+```
 dependencies {
-    implementation 'com.github.DylanCaiCoding.Longan:longan-common:0.3.0'
+    implementation 'com.github.DylanCaiCoding.Longan:longan:0.3.2'
 }
 ```
 
@@ -14,25 +14,28 @@ dependencies {
 
 ### [Activity.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Activity.kt)
 
-| 用法                                                         | 作用                                       |
-| ------------------------------------------------------------ | ------------------------------------------ |
-| `[Activity].startActivity<SomeOtherActivity>("id" to 5)`     | 启动 Activity                              |
-| `Activity.finishWithResult("id" to 5, "name" to name)`       | 关闭 Activity 并返回结果                    |
-| `activityList`                                               | 获取 Activity 栈链表                       |
-| `topActivity`                                                | 获取栈顶 Activity                          |
-| `isActivityExistsInStack<SomeOtherActivity>`                 | 判断 Activity 是否存在栈中                 |
-| `finishActivity<SomeOtherActivity>`                          | 结束 Activity                              |
-| `finishAllActivities`                                        | 结束所有 Activity                          |
-| `finishAllActivitiesExceptNewest`                            | 结束除最新之外的所有 Activity              |
-| `ComponentActivity.pressBackTwiceToExit(toastText, [delayMillis]) ` | 双击返回退出 App                           |
-| `ComponentActivity.pressBackTwiceToExit([delayMillis]) {...}` | 双击返回退出 App，自定义 Toast             |
-| `ComponentActivity.pressBackToNotExit()`                     | 点击返回不退出 App                         |
-| `Context.checkPermission(permission)`                        | 判断是否有权限                             |
-| `Activity.contentView`                                       | 获取布局的根视图                           |
-| `Context.context`                                            | 获取 Context，无需指明用哪个 this          |
-| `Activity.activity`                                          | 获取 Activity，无需指明用哪个 this         |
-| `FragmentActivity.fragmentActivity`                          | 获取 FragmentActivity，无需指明用哪个 this |
-| `ComponentActivity.lifecycleOwner`                           | 获取 LifecycleOwner，无需指明用哪个 this   |
+| 用法                                                         | 作用                                                |
+| ------------------------------------------------------------ | --------------------------------------------------- |
+| `[Activity].startActivity<SomeOtherActivity>("id" to 5)`     | 启动 Activity                                       |
+| `Activity.finishWithResult("id" to 5, "name" to name)`       | 关闭 Activity 并返回结果                            |
+| `activityList`                                               | 获取 Activity 栈链表                                |
+| `topActivity`                                                | 获取栈顶 Activity                                   |
+| `isActivityExistsInStack<SomeOtherActivity>`                 | 判断 Activity 是否存在栈中                          |
+| `finishActivity<SomeOtherActivity>`                          | 结束 Activity                                       |
+| `finishAllActivities`                                        | 结束所有 Activity                                   |
+| `finishAllActivitiesExceptNewest`                            | 结束除最新之外的所有 Activity                       |
+| `ComponentActivity.pressBackTwiceToExit(toastText, [delayMillis])` | 双击返回退出 App                                    |
+| `ComponentActivity.pressBackTwiceToExit([delayMillis]) {...}` | 双击返回退出 App，自定义 Toast                      |
+| `ComponentActivity.pressBackToNotExit()`                     | 点击返回不退出 App                                  |
+| `Context.checkPermission(permission)`                        | 判断是否有权限                                      |
+| `Activity.windowInsetsControllerCompat`                      | 获取 WindowInsetsControllerCompat                   |
+| `Activity.decorFitsSystemWindows`                            | 设置布局适应系统窗口                                |
+| `Activity.contentView`                                       | 获取布局的根视图                                    |
+| `Context.activity`                                           | 通过 Context 获取 Activity                          |
+| `Context.context`                                            | 作用域的 this 不是 Activity 时获取 Context          |
+| `Activity.activity`                                          | 作用域的 this 不是 Activity 时获取 Activity         |
+| `FragmentActivity.fragmentActivity`                          | 作用域的 this 不是 Activity 时获取 FragmentActivity |
+| `ComponentActivity.lifecycleOwner`                           | 作用域的 this 不是 Activity 时获取 LifecycleOwner   |
 
 ### [Application.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Application.kt)
 
@@ -47,21 +50,18 @@ dependencies {
 | `launchAppDetailsSettings`   | 启动 App 详情设置          |
 | `relaunchApp([killProcess])` | 重启 App                   |
 
-
 ### [Arrays.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Arrays.kt)
 
-| 用法                        | 作用                     |
-| --------------------------- | ------------------------ |
-| `Array<T>.percentage {...}` | 获取条件判断所占的百分比 |
-
+| 用法                        | 作用                         |
+| --------------------------- | ---------------------------- |
+| `Array<T>.percentage {...}` | 获取条件判断所占数量的百分比 |
 
 ### [Bluetooth.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Bluetooth.kt)
 
-| 用法                             | 作用                       |
-| -------------------------------- | -------------------------- |
-| `isBluetoothEnabled`             | 判断蓝牙是否开启           |
-| ``BluetoothStateLiveData {...}`` | 监听某些蓝牙设备的连接状态 |
-
+| 用法                           | 作用                   |
+| ------------------------------ | ---------------------- |
+| `isBluetoothEnabled`           | 判断蓝牙是否开启       |
+| `BluetoothStateLiveData {...}` | 监听蓝牙设备的连接状态 |
 
 ### [Canvas.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Canvas.kt)
 
@@ -70,13 +70,11 @@ dependencies {
 | `Canvas.drawCenterVerticalText(text, centerX, centerY, paint)` | 绘制垂直居中的文字 |
 | `Canvas.drawCenterText(text, centerX, centerY, paint)`       | 绘制居中的文字     |
 
-
 ### [Collections.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Collections.kt)
 
-| 用法                       | 作用                     |
-| -------------------------- | ------------------------ |
-| `List<T>.percentage {...}` | 获取条件判断所占的百分比 |
-
+| 用法                       | 作用                         |
+| -------------------------- | ---------------------------- |
+| `List<T>.percentage {...}` | 获取条件判断所占数量的百分比 |
 
 ### [ContentResolver.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/ContentResolver.kt)
 
@@ -91,14 +89,12 @@ dependencies {
 | `Cursor.displayNameIndex`                                    | 获取名字的游标索引   |
 | `Cursor.sizeIndex`                                           | 获取大小的游标索引   |
 
-
 ### [Crash.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Crash.kt)
 
 | 用法                             | 作用               |
 | -------------------------------- | ------------------ |
 | `saveCrashLogLocally([dirPath])` | 保存崩溃日志到本地 |
 | `handleUncaughtException {...}`  | 处理未捕获的异常   |
-
 
 ### [DeviceInfo.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/DeviceInfo.kt)
 
@@ -109,7 +105,6 @@ dependencies {
 | `deviceManufacturer` | 获取设备厂商       |
 | `deviceModel`        | 获取设备型号       |
 
-
 ### [Dimensions.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Dimensions.kt)
 
 | 用法                             | 作用     |
@@ -119,13 +114,11 @@ dependencies {
 | `Int/Long/Float/Double.pxToDp()` | px 转 dp |
 | `Int/Long/Float/Double.pxToSp()` | px 转 sp |
 
+### [DownloadManager.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/DownloadManager.kt)
 
-### [DownloadRequest.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/DownloadRequest.kt)
-
-| 用法                         | 作用                                  |
-| ---------------------------- | ------------------------------------- |
-| `downloadRequest(url) {...}` | 创建 DownloadManager.Request 下载文件 |
-
+| 用法                  | 作用                              |
+| --------------------- | --------------------------------- |
+| `download(url) {...}` | 使用原生 DownloadManager 下载文件 |
 
 ### [Encode.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Encode.kt)
 
@@ -137,34 +130,31 @@ dependencies {
 | `String.urlEncode(enc)`                  | Url 编码    |
 | `String.urlDecode(enc)`                  | Url 解码    |
 
-
 ### [File.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/File.kt)
 
 | 用法               | 作用                 |
 | ------------------ | -------------------- |
 | `File.mimeType`    | 获取文件的 MIME 类型 |
-| `fileSeparator`    | 文件分隔符           |
+| `fileSeparator`    | 获取文件分隔符       |
 | `File.print {...}` | 打印内容到文件       |
-
 
 ### [Fragment.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Fragment.kt)
 
-| 用法                                  | 作用                               |
-| ------------------------------------- | ---------------------------------- |
-| `Fragment.withArguments("id" to 5)`   | 创建 Fragment 时伴随参数           |
-| `by Fragment.arguments(key)`          | 用委托获取可空的参数               |
-| `by Fragment.arguments(key, default)` | 用委托获取非空的参数               |
-| `by Fragment.safeArguments(key)`      | 用委托获取非空的参数，人为保证非空 |
-
+| 用法                                  | 作用                                             |
+| ------------------------------------- | ------------------------------------------------ |
+| `Fragment.withArguments("id" to 5)`   | 创建 Fragment 时伴随参数                         |
+| `by Fragment.arguments(key)`          | 通过 Fragment 的 argments 获取可空的参数         |
+| `by Fragment.arguments(key, default)` | 通过 Fragment 的 argments 获取含默认值的参数     |
+| `by Fragment.safeArguments(key)`      | 通过 Fragment 的 argments 获取人为保证非空的参数 |
 
 ### [Intents.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Intents.kt)
 
 | 用法                                     | 作用                                            |
 | ---------------------------------------- | ----------------------------------------------- |
 | `intentOf<SomeOtherActivity>("id" to 5)` | 创建 Intent                                     |
-| `by Activity.intentExtras(key)`          | 用委托获取可空的参数                            |
-| `by Activity.intentExtras(key, default)` | 用委托获取非空的参数                            |
-| `by Activity.safeIntentExtras(key)`      | 用委托获取非空的参数，人为保证非空              |
+| `by Activity.intentExtras(key)`          | 通过 Intent 的 extras 获取可空的参数            |
+| `by Activity.intentExtras(key, default)` | 通过 Intent 的 extras 获取含默认值的参数        |
+| `by Activity.safeIntentExtras(key)`      | 通过 Intent 的 extras 获取人为保证非空的参数    |
 | `dial(phoneNumber)`                      | 拨号                                            |
 | `makeCall(phoneNumber)`                  | 打电话                                          |
 | `sendSMS(phoneNumber, content)`          | 发短信                                          |
@@ -184,7 +174,6 @@ dependencies {
 | `Intent.clearTask()`                     | 添加 FLAG_ACTIVITY_CLEAR_TASK 的 flag           |
 | `Intent.clearTask()`                     | 添加 FLAG_ACTIVITY_CLEAR_TASK 的 flag           |
 
-
 ### [Keyboard.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Keyboard.kt)
 
 | 用法                         | 作用             |
@@ -195,13 +184,12 @@ dependencies {
 | `EditText.isKeyboardVisible` | 判断键盘是否可见 |
 | `EditText.keyboardHeight`    | 获取键盘高度     |
 
-
 ### [Lifecycle.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Lifecycle.kt)
 
-| 用法                                          | 作用         |
-| --------------------------------------------- | ------------ |
-| `LifecycleOwner/Fragment.doOnLifecycle {...}` | 监听生命周期 |
-
+| 用法                                 | 作用                               |
+| ------------------------------------ | ---------------------------------- |
+| `LifecycleOwner.doOnLifecycle {...}` | 监听 Activity 或 Fragment 生命周期 |
+| `Fragment.doOnViewLifecycle {...}`   | 监听 Fragment 视图的生命周期       |
 
 ### [LiveData.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/LiveData.kt)
 
@@ -209,9 +197,8 @@ dependencies {
 | --------------------------------- | ------------------------------------- |
 | `MutableLiveData<T>.toLiveData()` | 可变 LiveData 转为不可变              |
 | `EventLiveData<T>()`              | 事件类型的 LiveData                   |
-| `EventLiveData<Unit>.post()`      | EventLiveData 发送空的数据            |
+| `EventLiveData<Unit>.post()`      | 发送空的事件类型数据                  |
 | `ClearableLiveData<T>()`          | 可清理的 LiveData，清理数据时不会回调 |
-
 
 ### [Logger.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Logger.kt)
 
@@ -224,7 +211,7 @@ dependencies {
 | `[Logger].logWarn(message, [thr])`    | 打印 Warn 等级的日志                     |
 | `[Logger].logError(message, [thr])`   | 打印 Error 等级的日志                    |
 | `[Logger].logVerWtf(message, [thr])`  | 打印 Wtf 等级的日志                      |
-
+| `initLogger([isLoggable], [printer])` | 初始化 Logger (可选)                     |
 
 ### [Network.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Network.kt)
 
@@ -233,37 +220,35 @@ dependencies {
 | `isNetworkAvailable`         | 判断网络是否可用 |
 | `NetworkAvailableLiveData()` | 监听网络状态改变 |
 
-
 ### [Paths.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Paths.kt)
 
-| 用法                           | 作用                                   |
-| ------------------------------ | -------------------------------------- |
-| `cacheDirPath`                 | 获取缓存路径，优先获取外存应用缓存路径 |
-| `externalCacheDirPath`         | 获取外存应用缓存路径                   |
-| `externalFilesDirPath`         | 获取外存应用文件路径                   |
-| `externalPicturesDirPath`      | 获取外存应用图片路径                   |
-| `externalMoviesDirPath`        | 获取外存应用视频路径                   |
-| `externalDownloadsDirPath`     | 获取外存应用下载路径                   |
-| `externalDocumentsDirPath`     | 获取外存应用文档路径                   |
-| `externalMusicDirPath`         | 获取外存应用音乐路径                   |
-| `externalPodcastsDirPath`      | 获取外存应用播客路径                   |
-| `externalRingtonesDirPath`     | 获取外存应用铃声路径                   |
-| `externalAlarmsDirPath`        | 获取外存应用闹铃路径                   |
-| `externalNotificationsDirPath` | 获取外存应用通知路径                   |
-| `internalCacheDirPath`         | 获取内存应用缓存路径                   |
-| `internalFileDirPath`          | 获取内存应用文件路径                   |
-| `internalPicturesDirPath`      | 获取内存应用图片路径                   |
-| `internalMoviesDirPath`        | 获取内存应用视频路径                   |
-| `internalDownloadsDirPath`     | 获取内存应用下载路径                   |
-| `internalDocumentsDirPath`     | 获取内存应用文档路径                   |
-| `internalMusicDirPath`         | 获取内存应用音乐路径                   |
-| `internalPodcastsDirPath`      | 获取内存应用播客路径                   |
-| `internalRingtonesDirPath`     | 获取内存应用铃声路径                   |
-| `internalNotificationsDirPath` | 获取内存应用通知路径                   |
-| `isExternalStorageWritable`    | 判断外存是否可读写                     |
-| `isExternalStorageReadable`    | 判断外存是否可读                       |
-| `isExternalStorageRemovable`   | 判断外存是否可移除                     |
-
+| 用法                           | 作用                         |
+| ------------------------------ | ---------------------------- |
+| `cacheDirPath`                 | 获取应用缓存路径（优先外存） |
+| `externalCacheDirPath`         | 获取外存应用缓存路径         |
+| `externalFilesDirPath`         | 获取外存应用文件路径         |
+| `externalPicturesDirPath`      | 获取外存应用图片路径         |
+| `externalMoviesDirPath`        | 获取外存应用视频路径         |
+| `externalDownloadsDirPath`     | 获取外存应用下载路径         |
+| `externalDocumentsDirPath`     | 获取外存应用文档路径         |
+| `externalMusicDirPath`         | 获取外存应用音乐路径         |
+| `externalPodcastsDirPath`      | 获取外存应用播客路径         |
+| `externalRingtonesDirPath`     | 获取外存应用铃声路径         |
+| `externalAlarmsDirPath`        | 获取外存应用闹铃路径         |
+| `externalNotificationsDirPath` | 获取外存应用通知路径         |
+| `internalCacheDirPath`         | 获取内存应用缓存路径         |
+| `internalFileDirPath`          | 获取内存应用文件路径         |
+| `internalPicturesDirPath`      | 获取内存应用图片路径         |
+| `internalMoviesDirPath`        | 获取内存应用视频路径         |
+| `internalDownloadsDirPath`     | 获取内存应用下载路径         |
+| `internalDocumentsDirPath`     | 获取内存应用文档路径         |
+| `internalMusicDirPath`         | 获取内存应用音乐路径         |
+| `internalPodcastsDirPath`      | 获取内存应用播客路径         |
+| `internalRingtonesDirPath`     | 获取内存应用铃声路径         |
+| `internalNotificationsDirPath` | 获取内存应用通知路径         |
+| `isExternalStorageWritable`    | 判断外存是否可读写           |
+| `isExternalStorageReadable`    | 判断外存是否可读             |
+| `isExternalStorageRemovable`   | 判断外存是否可移除           |
 
 ### [PdfDocument.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/PdfDocument.kt)
 
@@ -272,30 +257,30 @@ dependencies {
 | `Bitmap/List<Bitmap>.toPdfDoc(pageWidth, pageHeight)` | Bitmap 转 PDF 文档             |
 | `Bitmap/List<Bitmap>.toA4PdfDoc()`                    | Bitmap 转 A4 纸大小的 PDF 文档 |
 
-
 ### [Rescoures.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Rescoures.kt)
 
-| 用法                          | 作用                  |
-| ----------------------------- | --------------------- |
-| `by [Context].stringRes(id)`  | 根据 id 获取字符串    |
-| `by [Context].colorRes(id)`    | 根据 id 获取颜色      |
-| `by [Context].drawableRes(id)` | 根据 id 获取 Drawable |
-| `by [Context].dimenRes(id)`   | 根据 id 获取数字      |
-| `by [Context].fontRes(id)`     | 根据 id 获取字体      |
-| `colorOf(colorString)`        | 根据字符串获取颜色    |
-
+| 用法                                 | 作用                  |
+| ------------------------------------ | --------------------- |
+| `Context/View.getCompatColor(id)`    | 根据 id 获取颜色      |
+| `Context/View.getCompatDrawable(id)` | 根据 id 获取 Drawable |
+| `Context/View.getCompatDimen(id)`    | 根据 id 获取数字      |
+| `Context/View.getCompatFont(id)`     | 根据 id 获取字体      |
+| `View.getString(id)`                 | 根据 id 获取字符串    |
+| `parseColor(colorString)`            | 根据字符串获取颜色    |
 
 ### [Screen.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Screen.kt)
 
-| 用法           | 作用         |
-| -------------- | ------------ |
-| `screenWidth`  | 获取屏幕宽度 |
-| `screenHeight` | 获取屏幕高度 |
-
+| 用法                             | 作用               |
+| -------------------------------- | ------------------ |
+| `screenWidth`                    | 获取屏幕宽度       |
+| `screenHeight`                   | 获取屏幕高度       |
+| `Activity/Fragment.isFullScreen` | 判断或设置是否全屏 |
+| `Activity/Fragment.isLandscape`  | 判断或设置是否横屏 |
+| `Activity/Fragment.isPortrait`   | 判断或设置是否竖屏 |
 
 ### [Share.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Share.kt)
 
-| 用法 | 作用 |
+| 用法                                     | 作用               |
 | ---------------------------------------- | ------------------ |
 | `shareText(text, [title])`               | 分享文字           |
 | `shareImage(uri, [title])`               | 分享单张图片       |
@@ -307,46 +292,47 @@ dependencies {
 
 ### [SharedPreferences.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/SharedPreferences.kt)
 
-| 用法                                                     | 作用                        |
-| -------------------------------------------------------- | --------------------------- |
-| `by SharedPreferencesOwner.sharedPreferences([default])` | 获取 SharedPreferences 的值 |
-| `initSharedPreferences(name, [mode])`                    | 初始化 SharedPreferences    |
-
+| 用法                                                     | 作用                            |
+| -------------------------------------------------------- | ------------------------------- |
+| `by SharedPreferencesOwner.sharedPreferences([default])` | 获取 SharedPreferences 的值     |
+| `initSharedPreferences(name, [mode])`                    | 初始化 SharedPreferences (可选) |
 
 ### [String.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/String.kt)
 
-| 用法                              | 作用                                     |
-| --------------------------------- | ---------------------------------------- |
-| `randomUUIDString`                | 获取随机 UUID 字符串                     |
-| `Long.toFileSizeString`           | 数字转文件大小字符串                     |
-| `Long.toShortFileSizeString()`    | 数字转文件大小字符串，显示较少的精度位数 |
-| `String.limitLength(length: Int)` | 限制字符长度                             |
-| `String.isPhone()`                | 判断是否是手机号                         |
-| `String.isEmail()`                | 判断是否是邮箱                           |
-
+| 用法                              | 作用                               |
+| --------------------------------- | ---------------------------------- |
+| `randomUUIDString`                | 获取随机 UUID 字符串               |
+| `Long.toFileSizeString`           | 数字转文件大小字符串               |
+| `Long.toShortFileSizeString()`    | 数字转精度位数较少的文件大小字符串 |
+| `String.limitLength(length: Int)` | 限制字符长度                       |
+| `String.isPhone()`                | 判断是否是手机号                   |
+| `String.isDomainName()`           | 判断是否是域名                     |
+| `String.isEmail()`                | 判断是否是邮箱                     |
+| `String.isIP()`                   | 判断是否是 IP 地址                 |
+| `String.isWebUrl()`               | 判断是否是网址                     |
+| `String.isIDCard15()`             | 判断是否是 15 位身份证号码         |
+| `String.isIDCard18()`             | 判断是否是 18 位身份证号码         |
 
 ### [SystemBars.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/SystemBars.kt)
 
-| 用法 | 作用 |
-| ---- | ---- |
-| `Activity/Fragment.areSystemBarsVisible` | 设置或判断系统栏是否都显示 |
-| `Activity/Fragment.immerseStatusBar([lightMode])` | 沉浸式状态栏                   |
-| `Activity/Fragment.transparentStatusBar()`   | 透明状态栏                     |
-| `Activity/Fragment.statusBarColor`           | 获取或设置状态栏颜色    |
-| `Activity/Fragment.isLightStatusBar`         | 判断或设置状态栏是否为浅色模式 |
-| `Activity/Fragment.isStatusBarVisible`       | 判断或设置状态栏是否为显示  |
-| `Activity/Fragment.statusBarHeight`          | 获取状态栏高度                 |
-| `View.addStatusBarHeightToMarginTop()`       | 控件的顶部外边距增加状态栏高度 |
-| `View.subtractStatusBarHeightToMarginTop()`  | 控件的顶部外边距减少状态栏高度 |
-| `View.addStatusBarHeightToPaddingTop()`      | 控件的顶部内边距增加状态栏高度 |
-| `View.subtractStatusBarHeightToPaddingTop()` | 控件的顶部内边距减少状态栏高度 |
-| `Activity/Fragment.navigationBarColor`             | 获取或设置状态栏颜色            |
-| `Activity/Fragment.isLightNavigationBar`           | 判断或设置状态栏是否为浅色模式  |
-| `Activity/Fragment.isNavigationBarVisible`         | 判断或设置状态栏是否为显示      |
-| `Activity/Fragment.navigationBarHeight`            | 获取状态栏高度                     |
-| `View.addNavigationBarHeightToMarginBottom()`      | 控件的底部外边距增加虚拟导航栏高度 |
-| `View.subtractNavigationBarHeightToMarginBottom()` | 控件的底部外边距减少虚拟导航栏高度 |
-
+| 用法                                                         | 作用                               |
+| ------------------------------------------------------------ | ---------------------------------- |
+| `Activity/Fragment.immerseStatusBar([lightMode]，[addBottomMargin])` | 沉浸式状态栏                       |
+| `Activity/Fragment.transparentStatusBar()`                   | 透明状态栏                         |
+| `Activity/Fragment.statusBarColor`                           | 获取或设置状态栏颜色               |
+| `Activity/Fragment.isLightStatusBar`                         | 判断或设置状态栏是否为浅色模式     |
+| `Activity/Fragment.isStatusBarVisible`                       | 判断或设置状态栏是否为显示         |
+| `Activity/Fragment.statusBarHeight`                          | 获取状态栏高度                     |
+| `View.addStatusBarHeightToMarginTop()`                       | 控件的顶部外边距增加状态栏高度     |
+| `View.subtractStatusBarHeightToMarginTop()`                  | 控件的顶部外边距减少状态栏高度     |
+| `View.addStatusBarHeightToPaddingTop()`                      | 控件的顶部内边距增加状态栏高度     |
+| `View.subtractStatusBarHeightToPaddingTop()`                 | 控件的顶部内边距减少状态栏高度     |
+| `Activity/Fragment.navigationBarColor`                       | 获取或设置状态栏颜色               |
+| `Activity/Fragment.isLightNavigationBar`                     | 判断或设置状态栏是否为浅色模式     |
+| `Activity/Fragment.isNavigationBarVisible`                   | 判断或设置状态栏是否为显示         |
+| `Activity/Fragment.navigationBarHeight`                      | 获取状态栏高度                     |
+| `View.addNavigationBarHeightToMarginBottom()`                | 控件的底部外边距增加虚拟导航栏高度 |
+| `View.subtractNavigationBarHeightToMarginBottom()`           | 控件的底部外边距减少虚拟导航栏高度 |
 
 ### [TextView.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/TextView.kt)
 
@@ -358,15 +344,14 @@ dependencies {
 | `TextView.isPasswordVisible`                                 | 判断或设置密码是否可见 |
 | `TextView.addUnderline()`                                    | 添加下划线             |
 | `TextView.startCountDown(lifecycleOwner, [secondInFuture], onTick, onFinish)` | 开启倒计时             |
-| `TextView.enableWhenTextNotEmpty(textViews)`                 | 当其它文本非空时可用   |
-
+| `TextView.enableWhenOtherTextNotEmpty(textViews)`            | 当其它文本非空时可用   |
+| `TextView.enableWhenOtherTextChanged(textViews) {...}`       | 当其它文本改变时可用   |
 
 ### [Threads.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Threads.kt)
 
 | 用法                              | 作用         |
 | --------------------------------- | ------------ |
 | `mainThread([delayMillis]) {...}` | 在主线程运行 |
-
 
 ### [Toast.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Toast.kt)
 
@@ -375,7 +360,6 @@ dependencies {
 | `Context/Fragment.toast(message)`     | 吐司                          |
 | `Context/Fragment.longToast(message)` | 长吐司                        |
 | `Toast.fixBadTokenException()`        | 修复 7.1 的 BadTokenException |
-
 
 ### [Uri.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Uri.kt)
 
@@ -400,23 +384,23 @@ dependencies {
 | `Uri.fileExtension`                                          | 获取 Uri 的文件拓展名          |
 | `Uri.mimeType`                                               | 获取 Uri 的 MIME 类型          |
 
-
 ### [View.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/View.kt)
 
-| 用法                                                         | 作用                     |
-| ------------------------------------------------------------ | ------------------------ |
-| `View/List<View>.doOnClick {...}`                            | 设置点击事件             |
-| `View/List<View>.doOnLongClick {...}`                        | 设置长按事件             |
-| `View?.isTouchedAt(x, y)`                                    | 判断控件是否在触摸位置上 |
-| `ViewGroup.findTouchedChild(view, x, y)`                     | 寻找触摸位置上的子控件   |
-| `View.locationOnScreen`                                      | 获取控件在屏幕的位置     |
-| `View.withStyledAttrs(set, attrs, [defStyleAttr], [defStyleRes]) {...}` | 获取自定义属性           |
-| `View.doOnApplyWindowInsets {...}`                           | 监听应用 WindowInsets    |
-
+| 用法                                                         | 作用                              |
+| ------------------------------------------------------------ | --------------------------------- |
+| `View/List<View>.doOnClick {...}`                            | 设置点击事件                      |
+| `View/List<View>.doOnLongClick {...}`                        | 设置长按事件                      |
+| `View/List<View>.doOnSingleClick([intervals], [isSharingIntervals]) {...}` | 设置防止重复点击的事件            |
+| `View?.isTouchedAt(x, y)`                                    | 判断控件是否在触摸位置上          |
+| `View.findTouchedChild(view, x, y)`                          | 寻找触摸位置上的子控件            |
+| `View.locationOnScreen`                                      | 获取控件在屏幕的位置              |
+| `View.withStyledAttrs(set, attrs, [defStyleAttr], [defStyleRes]) {...}` | 获取自定义属性                    |
+| `View.doOnApplyWindowInsets {...}`                           | 监听应用 WindowInsets             |
+| `View.rootWindowInsetsCompat`                                | 获取根视图的 WinowInsetsCompat    |
+| `View.windowInsetsControllerCompat`                          | 获取 WindowInsetsControllerCompat |
 
 ### [ViewModel.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/ViewModel.kt)
 
 | 用法                                                         | 作用                          |
 | ------------------------------------------------------------ | ----------------------------- |
 | `by ComponentActivity/Fragment/ViewModel.applicationViewModels()` | 获取应用级别的 ViewModel 实例 |
-
