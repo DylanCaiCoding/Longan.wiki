@@ -21,22 +21,16 @@ class SomeActivity : AppCompatActivity() {
   //...
 
   companion object {
-    private const val KEY_ID = "id"
-
-    fun start(id: String) {
-      startActivity<SomeActivity>(KEY_ID to id)
-    }
+    fun start(id: String) = startActivity<SomeActivity>(KEY_ID to id)
   }
 }
 ```
 
-编写一个静态的 `start()` 方法传入所需的参数并跳转，在跳转的页面通过委托的方式获取值，可查看 [Intent](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-Intents) 的用法。
-
-需要调用静态方法跳转，手动跳转容易传漏或传错参数。
-
 ```kotlin
 SomeActivity.start(id)
 ```
+
+编写一个静态的 `start()` 方法传入所需的参数并跳转，在跳转的页面通过委托的方式获取值，可查看 [Intent](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-Intents) 的用法。调用静态方法跳转可以避免传漏或传错参数。
 
 ## 带参数结束 Activity
 
@@ -69,16 +63,36 @@ finishWithResult("id" to 5, "name" to name)
 | `finishAllActivities()`             | 结束所有 Activity               |
 | `finishAllActivitiesExceptNewest()` | 结束除了最新以外的所有 Activity |
 
-## Activity 常见使用场景
+## 双击返回键退出
 
-快速实现一些常见的功能：
+快速实现双击返回键退出：
 
-| 方法或属性                                                  | 作用                           |
-| ----------------------------------------------------------- | ------------------------------ |
-| `pressBackTwiceToExit(toastText, [delayMillis])`    | 双击返回退出应用               |
-| `pressBackTwiceToExit([delayMillis]) { //toast }`           | 双击返回退出应用，自定义 toast |
-| `pressBackToNotExit()`                                      | 点击返回不退出应用             |
-| `checkPermission(permission)`                               | 判断是否授予了权限             |
-| `context`, `activity`, `fragmentActivity`, `lifecycleOwner` | 用于 this 不是 Activity 的情况，无需指明哪个 this |
+```kotlin
+pressBackTwiceToExit("再次点击退出应用")
+```
 
-方括号 `[]` 中的参数是可选的。
+默认点击两次返回键的间隔在 2 秒内才退出，可以传多一个参数修改间隔时间：
+
+```kotlin
+pressBackTwiceToExit("再次点击退出应用", delayMillis = 1500)
+```
+
+如果需要自定义吐司或者换成 `Snackbar`：
+
+```kotlin
+pressBackTwiceToExit {
+  snackbar("再次点击退出应用")
+}
+```
+
+## 点击返回键不退出
+
+有时需要点击返回不退出应用，直接返回桌面：
+
+```kotlin
+pressBackToNotExit()
+```
+
+## 强转 Activity
+
+有些时候作用域内的 this 不是 Activity，这时我们用到 Activity 就要指明用哪个 this，比如 `this@SignInActivity`。所以增加了拓展属性 `context`, `activity`, `fragmentActivity`, `lifecycleOwner`，将 Activity 强转成对应的类型进行使用，可以简化代码，提高代码的可读性。
