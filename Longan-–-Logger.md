@@ -64,10 +64,10 @@ class MainActivity : AppCompatActivity() {
 可以在初始化时配置是否打印日志。
 
 ```kotlin
-Logger.init(BuildConfig.DEBUG)
+initLogger(BuildConfig.DEBUG)
 ```
 
-更复杂的情况可以设置 `Logger.isLoggable`。
+更复杂的过滤规则可以设置 `Logger.isLoggable`。
 
 ```kotlin
 Logger.isLoggable = { level, tag ->
@@ -97,10 +97,10 @@ class CustomLoggerPrinter : LoggerPrinter {
 }
 ```
 
-修改 `Logger.printer` 的值。
+初始化时设置 printer。
 
 ```kotlin
-Logger.printer = CustomLoggerPrinter()
+initLogger(printer = CustomLoggerPrinter())
 ```
 
 后续会对默认的打印格式进行升级。
