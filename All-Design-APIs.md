@@ -4,7 +4,7 @@
 
 ```groovy
 dependencies {
-    implementation 'com.github.DylanCaiCoding.Longan:longan-design:0.3.2'
+    implementation 'com.github.DylanCaiCoding.Longan:longan-design:1.0.0'
 }
 ```
 
@@ -28,11 +28,12 @@ dependencies {
 
 ### [RecyclerView.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/RecyclerView.kt)
 
-| 用法                                                         | 作用                                |
-| ------------------------------------------------------------ | ----------------------------------- |
-| `RecyclerView.smoothScrollToStartPosition(position)`         | RecylerView 顺滑地滚动到起始位置    |
-| `RecyclerView.smoothScrollToEndPosition(position)`           | RecylerView 顺滑地滚动到末端位置    |
-| `RecyclerView.Adapter<*>.observeDataEmpty(owner, emptyView)` | 观察 RecylerView 数据为空时显示控件 |
+| 用法                                                    | 作用                 |
+| ------------------------------------------------------- | -------------------- |
+| `RecyclerView.setEmptyView(owner, emptyView)`           | 设置空布局           |
+| `RecyclerView.Adapter<*>.observeDataEmpty(owner) {...}` | 观察数据是否为空     |
+| `RecyclerView.smoothScrollToStartPosition(position)`    | 顺滑地滚动到起始位置 |
+| `RecyclerView.smoothScrollToEndPosition(position)`      | 顺滑地滚动到末端位置 |
 
 ### [Snackbar.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Snackbar.kt)
 
