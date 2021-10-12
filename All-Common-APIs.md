@@ -2,9 +2,9 @@
 
 添加依赖到 `build.gradle`：
 
-```
+```groovy
 dependencies {
-    implementation 'com.github.DylanCaiCoding.Longan:longan:0.3.2'
+    implementation 'com.github.DylanCaiCoding.Longan:longan:1.0.0'
 }
 ```
 
@@ -78,16 +78,36 @@ dependencies {
 
 ### [ContentResolver.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/ContentResolver.kt)
 
-| 用法                                                         | 作用                 |
-| ------------------------------------------------------------ | -------------------- |
-| `contentResolver`                                            | 获取 ContentResolver |
-| `ContentResolver.query(uri, [projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询 Uri             |
-| `ContentResolver.insert(uri, [block])`                       | 插入 Uri             |
-| `ContentResolver.update(uri, [where], [selectionArgs]) {...}` | 更新 Uri             |
-| `ContentResolver.delete(uri, [where], [selectionArgs])`      | 删除 Uri             |
-| `contentValues {...}`                                        | 创建 ContentValue    |
-| `Cursor.displayNameIndex`                                    | 获取名字的游标索引   |
-| `Cursor.sizeIndex`                                           | 获取大小的游标索引   |
+| 用法                                                         | 作用                   |
+| ------------------------------------------------------------ | ---------------------- |
+| `contentResolver`                                            | 获取 ContentResolver   |
+| `ContentResolver.query(uri, [projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询匹配的 Uri         |
+| `ContentResolver.queryFirst(uri, [projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询第一个匹配的 Uri   |
+| `ContentResolver.queryLast(uri, [projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询最后一个匹配的 Uri |
+| `ContentResolver.queryMediaImages(uri, [projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询匹配的图片 Uri     |
+| `ContentResolver.queryMediaVideos(uri, [projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询匹配的视频 Uri     |
+| `ContentResolver.queryMediaAudios(uri, [projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询匹配的音频 Uri     |
+| `ContentResolver.queryMediaDownloads(uri, [projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询匹配的下载 Uri     |
+| `ContentResolver.insert(uri, [block])`                       | 插入 Uri               |
+| `ContentResolver.insertMediaImage(uri, [block])`             | 插入图片 Uri           |
+| `ContentResolver.insertMediaVideo(uri, [block])`             | 插入视频 Uri           |
+| `ContentResolver.insertMediaAudio(uri, [block])`             | 插入音频 Uri           |
+| `ContentResolver.insertMediaDownload(uri, [block])`          | 插入下载 Uri           |
+| `ContentResolver.update(uri, [where], [selectionArgs]) {...}` | 更新 Uri               |
+| `ContentResolver.delete(uri, [where], [selectionArgs])`      | 删除 Uri               |
+
+### [ContentValues.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/ContentValues.kt)
+
+| 用法                             | 作用                                                       |
+| -------------------------------- | ---------------------------------------------------------- |
+| `contentValues {...}`            | 创建 ContentValues 对象                                    |
+| `ContentValues.displayName`      | ContentValues 设置 `MediaStore.MediaColumns.DISPLAY_NAME`  |
+| `ContentValues.relativePath`     | ContentValues 设置 `MediaStore.MediaColumns.RELATIVE_PATH` |
+| `ContentValues.mimeType: String` | ContentValues 设置 `MediaStore.MediaColumns.MIME_TYPE`     |
+| `ContentValues.imageDescription` | ContentValues 设置 `MediaStore.Images.Media.DESCRIPTION`   |
+| `ContentValues.videoDescription` | ContentValues 设置 `MediaStore.Video.Media.DESCRIPTION`    |
+| `ContentValues.dateAdded`        | ContentValues 设置 `MediaStore.MediaColumns.DATE_ADDED`    |
+| `ContentValues.dateModified`     | ContentValues 设置 `MediaStore.MediaColumns.DATE_MODIFIED` |
 
 ### [Crash.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Crash.kt)
 
@@ -137,6 +157,12 @@ dependencies {
 | `File.mimeType`    | 获取文件的 MIME 类型 |
 | `fileSeparator`    | 获取文件分隔符       |
 | `File.print {...}` | 打印内容到文件       |
+
+### [Flow.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Flow.kt)
+
+| 用法                                                      | 作用                 |
+| --------------------------------------------------------- | -------------------- |
+| `Flow<T>.launchAndCollectIn(owner, minActiveState) {...}` | 获取文件的 MIME 类型 |
 
 ### [Fragment.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Fragment.kt)
 
@@ -190,15 +216,6 @@ dependencies {
 | ------------------------------------ | ---------------------------------- |
 | `LifecycleOwner.doOnLifecycle {...}` | 监听 Activity 或 Fragment 生命周期 |
 | `Fragment.doOnViewLifecycle {...}`   | 监听 Fragment 视图的生命周期       |
-
-### [LiveData.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/LiveData.kt)
-
-| 用法                              | 作用                                  |
-| --------------------------------- | ------------------------------------- |
-| `MutableLiveData<T>.toLiveData()` | 可变 LiveData 转为不可变              |
-| `EventLiveData<T>()`              | 事件类型的 LiveData                   |
-| `EventLiveData<Unit>.post()`      | 发送空的事件类型数据                  |
-| `ClearableLiveData<T>()`          | 可清理的 LiveData，清理数据时不会回调 |
 
 ### [Logger.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Logger.kt)
 
@@ -290,13 +307,6 @@ dependencies {
 | `shareFile(text, [title], [mimeType])`   | 分享单个文件       |
 | `shareFiles(text, [title], [mimeType])`  | 分享多个文件       |
 
-### [SharedPreferences.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/SharedPreferences.kt)
-
-| 用法                                                     | 作用                            |
-| -------------------------------------------------------- | ------------------------------- |
-| `by SharedPreferencesOwner.sharedPreferences([default])` | 获取 SharedPreferences 的值     |
-| `initSharedPreferences(name, [mode])`                    | 初始化 SharedPreferences (可选) |
-
 ### [String.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/String.kt)
 
 | 用法                              | 作用                               |
@@ -363,34 +373,25 @@ dependencies {
 
 ### [Uri.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Uri.kt)
 
-| 用法                                                         | 作用                           |
-| ------------------------------------------------------------ | ------------------------------ |
-| `fileProviderAuthority`                                      | 设置 FileProvider 的 authority |
-| `File.toUri([authority])`                                    | File 转 Uri                    |
-| `queryMediaImages([projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询多媒体图片                 |
-| `queryMediaVideos([projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询多媒体视频                 |
-| `queryMediaAudios([projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询多媒体音频                 |
-| `queryMediaDownloads([projection], [selection], [selectionArgs], [sortOrder]) {...}` | 查询多媒体下载                 |
-| `insertMediaImageUri([block])`                               | 插入多媒体图片的 Uri           |
-| `insertMediaVideoUri([block])`                               | 插入多媒体视频的 Uri           |
-| `insertMediaAudioUri([block])`                               | 插入多媒体音频的 Uri           |
-| `insertMediaDownloadUri([block])`                            | 插入多媒体下载的 Uri           |
-| `Uri.update([id]) {...}`                                     | 更新 Uri                       |
-| `Uri.delete([id])`                                           | 删除 Uri                       |
-| `Uri.openInputStream {...}`                                  | 打开 Uri 的输入流              |
-| `Uri.openOutputStream {...}`                                 | 打开 Uri 的输出流              |
-| `Uri.loadThumbnail(width, height, [signal])`                 | 加载 Uri 封面                  |
-| `Uri.observeContentChange(lifecycleOwner) {...}`             | 观察 Uri 内容改变              |
-| `Uri.fileExtension`                                          | 获取 Uri 的文件拓展名          |
-| `Uri.mimeType`                                               | 获取 Uri 的 MIME 类型          |
+| 用法                                             | 作用                           |
+| ------------------------------------------------ | ------------------------------ |
+| `fileProviderAuthority`                          | 设置 FileProvider 的 authority |
+| `File.toUri([authority])`                        | File 转 Uri                    |
+| `Uri.update([block])`                            | 更新 Uri                       |
+| `Uri.openFileDescriptor([mode]) {...}`           | 打开 Uri 的文件描述符          |
+| `Uri.openInputStream {...}`                      | 打开 Uri 的输入流              |
+| `Uri.openOutputStream {...}`                     | 打开 Uri 的输出流              |
+| `Uri.loadThumbnail(width, height, [signal])`     | 加载 Uri 封面                  |
+| `Uri.observeContentChange(lifecycleOwner) {...}` | 观察 Uri 内容改变              |
+| `Uri.fileExtension`                              | 获取 Uri 的文件拓展名          |
+| `Uri.mimeType`                                   | 获取 Uri 的 MIME 类型          |
 
 ### [View.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/View.kt)
 
 | 用法                                                         | 作用                              |
 | ------------------------------------------------------------ | --------------------------------- |
-| `View/List<View>.doOnClick {...}`                            | 设置点击事件                      |
-| `View/List<View>.doOnLongClick {...}`                        | 设置长按事件                      |
-| `View/List<View>.doOnSingleClick([intervals], [isSharingIntervals]) {...}` | 设置防止重复点击的事件            |
+| `View/List<View>.doOnClick([intervals], [isSharingIntervals])  {...}` | 设置点击事件                      |
+| `View/List<View>.doOnLongClick([intervals], [isSharingIntervals])  {...}` | 设置长按事件                      |
 | `View?.isTouchedAt(x, y)`                                    | 判断控件是否在触摸位置上          |
 | `View.findTouchedChild(view, x, y)`                          | 寻找触摸位置上的子控件            |
 | `View.locationOnScreen`                                      | 获取控件在屏幕的位置              |
