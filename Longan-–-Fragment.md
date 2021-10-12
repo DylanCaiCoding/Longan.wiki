@@ -37,21 +37,16 @@ val phone: String by safeArguments(KEY_PHONE)
 class SomeFragment : Fragment() {
   private val id: String by safeArguments(KEY_ID)
 
-  //...
+  // ...
 
   companion object {
-    private const val KEY_ID = "id"
-
-    fun newInstance(id: String) =
-      SomeFragment().withArguments(KEY_ID to id)
+    fun newInstance(id: String) = SomeFragment().withArguments(KEY_ID to id)
   }
 }
 ```
 
-编写一个静态的 `newInstance()` 方法传入所需的参数并创建 Fragment，在 Fragment 通过委托的方式获取值。
-
-需要调用静态方法创建，手动创建容易传漏或传错参数。
-
 ```kotlin
-SomeFragment.newInstance(id)
+val fragment = SomeFragment.newInstance(id)
 ```
+
+编写一个静态的 `newInstance()` 方法传入所需的参数并创建 Fragment，在 Fragment 内通过委托的方式获取值。调用静态方法可以防止传漏或传错参数。
