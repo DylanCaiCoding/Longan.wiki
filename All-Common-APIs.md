@@ -24,8 +24,8 @@ dependencies {
 | `finishActivity<SomeOtherActivity>`                          | 结束 Activity                                       |
 | `finishAllActivities`                                        | 结束所有 Activity                                   |
 | `finishAllActivitiesExceptNewest`                            | 结束除最新之外的所有 Activity                       |
-| `ComponentActivity.pressBackTwiceToExit(toastText, [delayMillis])` | 双击返回退出 App                                    |
-| `ComponentActivity.pressBackTwiceToExit([delayMillis]) {...}` | 双击返回退出 App，自定义 Toast                      |
+| `ComponentActivity.pressBackTwiceToExitApp(toastText, [delayMillis])` | 双击返回退出 App                                    |
+| `ComponentActivity.pressBackTwiceToExitApp([delayMillis]) {...}` | 双击返回退出 App，自定义 Toast                      |
 | `ComponentActivity.pressBackToNotExit()`                     | 点击返回不退出 App                                  |
 | `Context.checkPermission(permission)`                        | 判断是否有权限                                      |
 | `Activity.windowInsetsControllerCompat`                      | 获取 WindowInsetsControllerCompat                   |
@@ -162,7 +162,7 @@ dependencies {
 
 | 用法                                                      | 作用                 |
 | --------------------------------------------------------- | -------------------- |
-| `Flow<T>.launchAndCollectIn(owner, minActiveState) {...}` | 获取文件的 MIME 类型 |
+| `Flow<T>.launchAndCollectIn(owner, [minActiveState]) {...}` | 获取文件的 MIME 类型 |
 
 ### [Fragment.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/Fragment.kt)
 
@@ -313,7 +313,7 @@ dependencies {
 | --------------------------------- | ---------------------------------- |
 | `randomUUIDString`                | 获取随机 UUID 字符串               |
 | `Long.toFileSizeString`           | 数字转文件大小字符串               |
-| `Long.toShortFileSizeString()`    | 数字转精度位数较少的文件大小字符串 |
+| `Long.toShortFileSizeString()`    | 数字转精度位数较少的文件大小字符串  |
 | `String.limitLength(length: Int)` | 限制字符长度                       |
 | `String.isPhone()`                | 判断是否是手机号                   |
 | `String.isDomainName()`           | 判断是否是域名                     |
@@ -322,6 +322,7 @@ dependencies {
 | `String.isWebUrl()`               | 判断是否是网址                     |
 | `String.isIDCard15()`             | 判断是否是 15 位身份证号码         |
 | `String.isIDCard18()`             | 判断是否是 18 位身份证号码         |
+| `String.isJson()`                 | 判断是否是 Json 字符串            |
 
 ### [SystemBars.kt](https://github.com/DylanCaiCoding/Longan/blob/master/library/src/main/java/com/dylanc/longan/SystemBars.kt)
 
