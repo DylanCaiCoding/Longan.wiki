@@ -68,19 +68,19 @@ finishWithResult("id" to 5, "name" to name)
 快速实现双击返回键退出：
 
 ```kotlin
-pressBackTwiceToExit("再次点击退出应用")
+pressBackTwiceToExitApp("再次点击退出应用")
 ```
 
-默认点击两次返回键的间隔在 2 秒内才退出，可以传多一个参数修改间隔时间：
+默认 2 秒内第二次点击返回键才退出，可以传多一个参数修改间隔时间：
 
 ```kotlin
-pressBackTwiceToExit("再次点击退出应用", delayMillis = 1500)
+pressBackTwiceToExitApp("再次点击退出应用", delayMillis = 1500)
 ```
 
 如果需要自定义吐司或者换成 `Snackbar`：
 
 ```kotlin
-pressBackTwiceToExit {
+pressBackTwiceToExitApp {
   snackbar("再次点击退出应用")
 }
 ```
@@ -90,7 +90,7 @@ pressBackTwiceToExit {
 有时需要点击返回不退出应用，直接返回桌面：
 
 ```kotlin
-pressBackToNotExit()
+pressBackToNotExitApp()
 ```
 
 ## 强转 Activity
