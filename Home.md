@@ -1,5 +1,7 @@
 [![](https://www.jitpack.io/v/DylanCaiCoding/Longan.svg)](https://www.jitpack.io/#DylanCaiCoding/Longan) [![](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/DylanCaiCoding/Longan/blob/master/LICENSE)
 
+Longan 是一个简化 Android 开发的 Kotlin 工具类集合，可以使代码更加简洁易读。
+
 ## Gradle
 
 在根目录的 build.gradle 添加：
@@ -7,16 +9,52 @@
 ```groovy
 allprojects {
     repositories {
-        ...
+        // ...
         maven { url 'https://www.jitpack.io' }
     }
 }
 ```
 
-添加配置和依赖：
+添加依赖：
 
 ```groovy
 dependencies {
-    implementation 'com.github.DylanCaiCoding:Longan:Tag'
+    implementation 'com.github.DylanCaiCoding.Longan:longan:1.0.0'
+    // Optional
+    implementation 'com.github.DylanCaiCoding.Longan:longan-design:1.0.0'
 }
 ```
+
+## Wiki
+
+### 全部 APIs
+
+- [Common APIs](https://github.com/DylanCaiCoding/Longan/wiki/All-Common-APIs)
+- [Design APIs](https://github.com/DylanCaiCoding/Longan/wiki/All-Design-APIs)
+
+### 部分用法
+
+- [Activity](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-Activity)
+- [Dialogs](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-Dialogs)
+- [Fragment](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-Fragment)
+- [Intents](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-Intents)
+- [Logger](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-Logger)
+- [SystemBars](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-SystemBars)
+- [Uri](https://github.com/DylanCaiCoding/Longan/wiki/Longan-%E2%80%93-Uri)
+
+## 更新日志
+
+[Releases](https://github.com/DylanCaiCoding/Longan/releases)
+
+## 反馈
+
+为了更好地完善本库，我希望能听到更多的声音。有任何使用上的问题或者想要的功能都可以加我微信直接反馈，微信号同 GitHub 名： `DylanCaiCoding` ，我会拉个群。加好友时备注个 GitHub，个人不乱加陌生人。
+
+## 作者其它的库
+
+| 库                                                           | 简介                                           |
+| ------------------------------------------------------------ | ---------------------------------------------- |
+| [LoadingStateView](https://github.com/DylanCaiCoding/LoadingStateView) | 深度解耦标题栏或加载中、加载失败、无数据等视图 |
+| [ViewBindingKTX](https://github.com/DylanCaiCoding/ViewBindingKTX) | 最全面的 ViewBinding 工具                      |
+| [MMKV-KTX](https://github.com/DylanCaiCoding/MMKV-KTX)       | 让 MMKV 更加易用                               |
+| [ActivityResultLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher) | 优雅地替代 `startActivityForResult()`          |
