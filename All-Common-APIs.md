@@ -4,7 +4,7 @@
 
 ```groovy
 dependencies {
-    implementation 'com.github.DylanCaiCoding.Longan:longan:1.0.0'
+    implementation 'com.github.DylanCaiCoding.Longan:longan:1.0.1'
 }
 ```
 
@@ -98,16 +98,16 @@ dependencies {
 
 ### [ContentValues.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/ContentValues.kt)
 
-| 用法                                                         | 作用                                        |
-| ------------------------------------------------------------ | ------------------------------------------- |
-| `contentValues {...}`                                        | 创建 ContentValues 对象                     |
-| `ContentValues.displayName`                                  | 设置 `MediaStore.MediaColumns.DISPLAY_NAME` |
-| `ContentValues.relativePath     | 设置 `MediaStore.MediaColumns.RELATIVE_PATH` |                                             |
-| `ContentValues.mimeType: String | 设置 `MediaStore.MediaColumns.MIME_TYPE` |                                             |
-| `ContentValues.imageDescription | 设置 `MediaStore.Images.Media.DESCRIPTION` |                                             |
-| `ContentValues.videoDescription | 设置 `MediaStore.Video.Media.DESCRIPTION` |                                             |
-| `ContentValues.dateAdded        | 设置 `MediaStore.MediaColumns.DATE_ADDED` |                                             |
-| `ContentValues.dateModified     | 设置 `MediaStore.MediaColumns.DATE_MODIFIED` |                                             |
+| 用法                             | 作用                                         |
+| -------------------------------- | -------------------------------------------- |
+| `contentValues {...}`            | 创建 ContentValues 对象                      |
+| `ContentValues.displayName`      | 设置 `MediaStore.MediaColumns.DISPLAY_NAME`  |
+| `ContentValues.relativePath`     | 设置 `MediaStore.MediaColumns.RELATIVE_PATH` |
+| `ContentValues.mimeType: String` | 设置 `MediaStore.MediaColumns.MIME_TYPE`     |
+| `ContentValues.imageDescription` | 设置 `MediaStore.Images.Media.DESCRIPTION`   |
+| `ContentValues.videoDescription` | 设置 `MediaStore.Video.Media.DESCRIPTION`    |
+| `ContentValues.dateAdded`        | 设置 `MediaStore.MediaColumns.DATE_ADDED`    |
+| `ContentValues.dateModified`     | 设置 `MediaStore.MediaColumns.DATE_MODIFIED` |
 
 ### [Crash.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/Crash.kt)
 
@@ -150,19 +150,45 @@ dependencies {
 | `String.urlEncode(enc)`                  | Url 编码    |
 | `String.urlDecode(enc)`                  | Url 解码    |
 
+### [Encrypt.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/Encrypt.kt)
+
+| 用法                                   | 作用             |
+| -------------------------------------- | ---------------- |
+| `String/ByteArray.encrtpyMD5()`        | MD5 加密         |
+| `String/ByteArray.encrtpySHA1()`       | SHA1 加密        |
+| `String/ByteArray.encrtpySHA256()`     | SHA256 加密      |
+| `String/ByteArray.encrtpySHA512()`     | SHA512 加密      |
+| `String/ByteArray.encrtpyHmacSHA1()`   | HMAC-SHA1 加密   |
+| `String/ByteArray.encrtpyHmacSHA256()` | HMAC-SHA256 加密 |
+| `String/ByteArray.encrtpyHmacSHA512()` | HMAC-SHA512 加密 |
+
 ### [File.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/File.kt)
 
-| 用法               | 作用                 |
-| ------------------ | -------------------- |
-| `File.mimeType`    | 获取文件的 MIME 类型 |
-| `fileSeparator`    | 获取文件分隔符       |
-| `File.print {...}` | 打印内容到文件       |
+| 用法                                    | 作用                  |
+| --------------------------------------- | --------------------- |
+| `File.mimeType`                         | 获取文件的 MIME 类型  |
+| `fileSeparator`                         | 获取文件分隔符        |
+| `File.print {...}`                      | 打印内容到文件        |
+| `File.checkMD5(md5)`                    | 检测 MD5 的值         |
+| `File.checkSHA1(sha1)`                  | 检测 SHA1 的值        |
+| `File.checkSHA256(sha256)`              | 检测 SHA256 的值      |
+| `File.checkSHA512(sha512)`              | 检测 SHA512 的值      |
+| `File.checkHmacSHA1(key, hmacSHA1)`     | 检测 HMAC-SHA1 的值   |
+| `File.checkHmacSHA256(key, hmacSHA256)` | 检测 HMAC-SHA256 的值 |
+| `File.checkHmacSHA512(key, hmacSHA512)` | 检测 HMAC-SHA512 的值 |
+| `File.calculateMD5()`                   | 计算 MD5 的值         |
+| `File.calculateSHA1()`                  | 计算 SHA1 的值        |
+| `File.calculateSHA256()`                | 计算 SHA256 的值      |
+| `File.calculateSHA512()`                | 计算 SHA512 的值      |
+| `File.calculateHmacSHA1(key)`           | 计算 HMAC-SHA1 的值   |
+| `File.calculateHmacSHA256(key)`         | 计算 HMAC-SHA256 的值 |
+| `File.calculateHmacSHA512(key)`         | 计算 HMAC-SHA512 的值 |
 
 ### [Flow.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/Flow.kt)
 
 | 用法                                                        | 作用                           |
 | ----------------------------------------------------------- | ------------------------------ |
-| `Flow<T>.launchAndCollectIn(owner, [minActiveState]) {...}` | 启动 lifecycleScope 和收集数据 |
+| `Flow<T>.launchAndCollectIn(owner, [minActiveState]) {...}` | 启动 lifecycleScope 并收集数据 |
 
 ### [Fragment.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/Fragment.kt)
 
@@ -232,10 +258,13 @@ dependencies {
 
 ### [Network.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/Network.kt)
 
-| 用法                         | 作用             |
-| ---------------------------- | ---------------- |
-| `isNetworkAvailable`         | 判断网络是否可用 |
-| `NetworkAvailableLiveData()` | 监听网络状态改变 |
+| 用法                         | 作用                   |
+| ---------------------------- | ---------------------- |
+| `isNetworkAvailable`         | 判断网络是否可用       |
+| `isWifiConnected`            | 判断网络是否是  Wifi   |
+| `isMobileData`               | 判断网络是否是移动数据 |
+| `isWifiEnabled`              | 判断 Wifi 是否打开     |
+| `NetworkAvailableLiveData()` | 监听网络状态改变       |
 
 ### [Paths.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/Paths.kt)
 
@@ -312,9 +341,9 @@ dependencies {
 | 用法                              | 作用                               |
 | --------------------------------- | ---------------------------------- |
 | `randomUUIDString`                | 获取随机 UUID 字符串               |
-| `Long.toFileSizeString`           | 数字转文件大小字符串               |
-| `Long.toShortFileSizeString()`    | 数字转精度位数较少的文件大小字符串 |
-| `String.limitLength(length: Int)` | 限制字符长度                       |
+| `Long.toFileSizeString()`         | 数字转文件大小字符串               |
+| `Long.toShortFileSizeString()`    | 数字转精度位数较少的文件大小字符串  |
+| `String.limitLength(length: Int)` | 限制字符长度                      |
 | `String.isPhone()`                | 判断是否是手机号                   |
 | `String.isDomainName()`           | 判断是否是域名                     |
 | `String.isEmail()`                | 判断是否是邮箱                     |
@@ -391,8 +420,9 @@ dependencies {
 
 | 用法                                                         | 作用                              |
 | ------------------------------------------------------------ | --------------------------------- |
-| `View/List<View>.doOnClick([intervals], [isSharingIntervals])  {...}` | 设置点击事件                      |
-| `View/List<View>.doOnLongClick([intervals], [isSharingIntervals])  {...}` | 设置长按事件                      |
+| `View/List<View>.doOnClick([clickIntervals], [isSharingIntervals])  {...}` | 设置点击事件                      |
+| `View/List<View>.doOnLongClick([clickIntervals], [isSharingIntervals])  {...}` | 设置长按事件                      |
+| `View.roundCorners`                                          | 设置圆角                          |
 | `View?.isTouchedAt(x, y)`                                    | 判断控件是否在触摸位置上          |
 | `View.findTouchedChild(view, x, y)`                          | 寻找触摸位置上的子控件            |
 | `View.locationOnScreen`                                      | 获取控件在屏幕的位置              |
@@ -403,6 +433,6 @@ dependencies {
 
 ### [ViewModel.kt](https://github.com/DylanCaiCoding/Longan/blob/master/longan/src/main/java/com/dylanc/longan/ViewModel.kt)
 
-| 用法                                                         | 作用                          |
-| ------------------------------------------------------------ | ----------------------------- |
-| `by ComponentActivity/Fragment/ViewModel.applicationViewModels()` | 获取应用级别的 ViewModel 实例 |
+| 用法                                                    | 作用                                              |
+| ------------------------------------------------------- | ------------------------------------------------- |
+| `by ComponentActivity/Fragment.applicationViewModels()` | 获取 Application 级别的 ViewModel 实例，支持 Hilt |
